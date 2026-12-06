@@ -10,8 +10,7 @@ python3 -m http.server 3000
 Then open http://localhost:3000 (loads `index.html`).
 
 ## Structure
-- `index.html` — landing page (this is what GitHub Pages serves at `/`).
-- `Home.dc.html` — identical copy of `index.html`, kept for editing. **When you change one, mirror the change into the other.**
+- `index.html` — the Home page, and the only copy of it (GitHub Pages serves it at `/`). Edit it directly.
 - `About.dc.html`, `Macquarie.dc.html`, `AtlassianTeams.dc.html`, `CommBank.dc.html`, `Westpac.dc.html` — the other pages. Internal links point to `./index.html` for Home and `./<Name>.dc.html` for the rest.
 - `gate.js` — simple password gate loaded by every page (deterrent only).
 - `support.js` — runtime that renders the `.dc.html` custom-element pages. Do not edit.
