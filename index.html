@@ -101,6 +101,11 @@
     [data-tl][data-passed] [data-tldot] { background: rgb(17,17,17) !important; box-shadow: 0 0 0 5px rgba(17,17,17,0.08) !important; transform: scale(1.1); }
     [data-tl] [data-tlco] { transition: color .3s ease; }
     [data-tl][data-open] [data-tlco] { color: rgb(17,17,17); }
+    [data-cur] { transition: left 1.5s cubic-bezier(.65,0,.35,1), top 1.5s cubic-bezier(.65,0,.35,1); }
+    [data-cur] svg { transition: transform .25s ease; }
+    [data-cur][data-tap] svg { transform: scale(.86) rotate(-4deg); }
+    [data-cur-label] { transition: opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1), background .4s ease; transform-origin: top left; }
+    [data-cur-label][data-hide] { opacity: 0; transform: scale(.7); }
     @media (max-width: 900px) {
       [data-g] { grid-template-columns: minmax(0,1fr) !important; }
       [data-wc] { grid-column: 1 / -1 !important; height: 500px !important; }
@@ -161,7 +166,13 @@
       </div>
     </div>
     <div data-hero-panel data-hin style="position: relative; min-height: 560px; border-radius: 0 0 0 40px; overflow: hidden; background: rgb(243,233,221); animation-delay: .15s;">
-      <img src="./assets/tim-choco.webp" alt="Illustration of Tim holding his fluffy cat, Choco" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block;">
+      <div data-fig style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: calc(100% - 72px); aspect-ratio: 1122 / 1402; max-width: 100%;">
+        <img src="./assets/tim-choco.webp" alt="Illustration of Tim holding his fluffy cat, Choco" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block;">
+        <div data-cur aria-hidden="true" style="position: absolute; left: 78%; top: 62%; z-index: 2; pointer-events: none;">
+          <svg width="22" height="24" viewBox="0 0 22 24" fill="none" style="display: block; filter: drop-shadow(0 2px 3px rgba(40,30,20,0.25));"><path d="M2.2 1.6c-.5-.4-1.2 0-1.1.6l2.5 19.2c.1.7 1 .9 1.4.3l4.3-6.3c.2-.3.5-.5.9-.5l7.6-.4c.7 0 1-.9.5-1.3L2.2 1.6Z" fill="rgb(97,85,245)" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span data-cur-label style="position: absolute; left: 18px; top: 20px; white-space: nowrap; padding: 7px 12px; border-radius: 12px 999px 999px 999px; background: rgb(97,85,245); color: rgb(255,255,255); font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; box-shadow: 0 6px 16px -6px rgba(60,40,140,0.45);">Hi, I&rsquo;m Tim</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -472,6 +483,30 @@ class Component extends DCLogic {
       e.preventDefault(); self.setTab(g, +t.getAttribute('data-tab'));
     };
     document.addEventListener('click', this.onClick);
+    var cur = document.querySelector('[data-cur]'), lab = document.querySelector('[data-cur-label]');
+    if (cur && lab) {
+      var stops = [
+        { x: 55, y: 26, t: 'Hi, I\u2019m Tim', c: 'rgb(97,85,245)' },
+        { x: 37, y: 37, t: 'Fluffball is Choco', c: 'rgb(122,86,62)' },
+        { x: 78, y: 62, t: '' }
+      ];
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var go = function (i) {
+        var st = stops[i];
+        lab.setAttribute('data-hide', '');
+        cur.style.left = st.x + '%'; cur.style.top = st.y + '%';
+        self.curT = setTimeout(function () {
+          if (st.t) {
+            cur.setAttribute('data-tap', ''); setTimeout(function () { cur.removeAttribute('data-tap'); }, 220);
+            lab.textContent = st.t; lab.style.background = st.c; cur.querySelector('path').setAttribute('fill', st.c);
+            lab.removeAttribute('data-hide');
+          }
+          self.curT = setTimeout(function () { go((i + 1) % stops.length); }, st.t ? 2600 : 1400);
+        }, 1550);
+      };
+      if (reduce) { cur.style.left = '55%'; cur.style.top = '26%'; }
+      else { lab.setAttribute('data-hide', ''); self.curT = setTimeout(function () { go(0); }, 900); }
+    }
     this.onTl = function (e) {
       var it = e.target.closest && e.target.closest('[data-tl]');
       if (!it || !it.querySelector('[data-tldetail]')) return;
@@ -541,6 +576,7 @@ class Component extends DCLogic {
     document.removeEventListener('click', this.onClick);
     document.removeEventListener('click', this.onTl);
     [this.boot, this.tabT, this.spotT, this.searchT, this.leverT, this.loopT].forEach(clearInterval);
+    clearTimeout(this.curT);
   }
 }
 </script>
