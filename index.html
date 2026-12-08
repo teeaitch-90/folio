@@ -555,6 +555,20 @@ class Component extends DCLogic {
       var jump = function () { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: 'start' }); };
       setTimeout(jump, 150); setTimeout(jump, 700);
     }
+    // Hold hero animations until the password screen is gone, so visitors see them play.
+    var gateWait = function (cb) {
+      var t0 = Date.now(), wasGated = false;
+      (function check() {
+        var unlocked = false; try { unlocked = sessionStorage.getItem('site-unlocked') === 'yes'; } catch (x) { unlocked = true; }
+        var g = document.getElementById('__gate');
+        if (g) wasGated = true;
+        var clear = !g && (unlocked || (!wasGated && Date.now() - t0 > 1500));
+        if (clear) {
+          if (wasGated) q('[data-hin]').forEach(function (el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+          cb(wasGated);
+        } else self.gateT = setTimeout(check, 120);
+      })();
+    };
     var bld = document.querySelector('[data-build]');
     if (bld) {
       var chs = q('[data-ch]', bld);
@@ -563,7 +577,7 @@ class Component extends DCLogic {
       else {
         bld.setAttribute('data-pre', '');
         var k = 0;
-        self.bldT = setTimeout(function step() {
+        var step = function () {
           bld.removeAttribute('data-pre');
           if (k > 0) chs[k - 1].removeAttribute('data-caret');
           chs[k].setAttribute('data-on', ''); chs[k].setAttribute('data-caret', '');
@@ -573,7 +587,8 @@ class Component extends DCLogic {
             self.bldT = setTimeout(function () { bld.setAttribute('data-done', ''); }, 250);
             self.bldT2 = setTimeout(function () { bld.setAttribute('data-fade', ''); }, 3600);
           }
-        }, 1300);
+        };
+        gateWait(function (wasGated) { self.bldT = setTimeout(step, wasGated ? 1000 : 1300); });
       }
     }
     var cur = document.querySelector('[data-cur]'), lab = document.querySelector('[data-cur-label]');
@@ -598,7 +613,7 @@ class Component extends DCLogic {
         }, 1550);
       };
       if (reduce) { cur.style.left = '55%'; cur.style.top = '26%'; }
-      else { lab.setAttribute('data-hide', ''); self.curT = setTimeout(function () { go(0); }, 900); }
+      else { lab.setAttribute('data-hide', ''); gateWait(function () { self.curT = setTimeout(function () { go(0); }, 900); }); }
     }
     this.onTl = function (e) {
       var it = e.target.closest && e.target.closest('[data-tl]');
@@ -669,7 +684,7 @@ class Component extends DCLogic {
     document.removeEventListener('click', this.onClick);
     document.removeEventListener('click', this.onTl);
     [this.boot, this.tabT, this.spotT, this.searchT, this.leverT, this.loopT].forEach(clearInterval);
-    clearTimeout(this.curT); clearTimeout(this.bldT); clearTimeout(this.bldT2);
+    clearTimeout(this.curT); clearTimeout(this.gateT); clearTimeout(this.bldT); clearTimeout(this.bldT2);
   }
 }
 </script>
