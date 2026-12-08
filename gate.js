@@ -60,8 +60,8 @@ var SITE_PASSWORD = "tim2026";
     wrap.innerHTML =
       '<form class="g-card" novalidate>' +
         '<div class="g-brand">' + LOGO + 'Tim He</div>' +
-        '<h1>Thanks so much for visiting</h1>' +
-        '<p>You&rsquo;ll need a password to view my work.</p>' +
+        '<h1>Welcome! Thanks for stopping by.</h1>' +
+        '<p>My work sits behind a password to keep client details safe. Pop in the one I shared with you and have a look around.</p>' +
         '<label for="__gate-pw">Password</label>' +
         '<input id="__gate-pw" type="password" autocomplete="current-password">' +
         '<div class="g-err" role="alert" aria-live="polite">That password didn&rsquo;t match. Try again.</div>' +
