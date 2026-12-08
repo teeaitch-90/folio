@@ -90,6 +90,7 @@
     [data-loop][data-play] [data-elbow] { transform: none; }
     @media (max-width: 900px) {
       [data-g] { grid-template-columns: minmax(0,1fr) !important; }
+      [data-g] > * { grid-column: 1 / -1 !important; }
       [data-wc] { grid-column: 1 / -1 !important; height: 500px !important; }
       [data-h1] { font-size: 52px !important; }
       [data-h2] { font-size: 36px !important; }
@@ -98,6 +99,14 @@
       [data-orbit] { zoom: .56; }
       [data-reel] { height: 340px !important; }
       [data-sec] { padding-top: 80px !important; padding-bottom: 80px !important; }
+    }
+    @media (max-width: 640px) {
+      div[data-bar] { padding: 10px 16px !important; }
+      div[data-bar] > div { grid-template-columns: auto minmax(0,1fr) !important; gap: 10px !important; }
+      div[data-bar] > div > div:last-child { display: none !important; }
+      div[data-bar] nav { justify-self: end; }
+      div[data-bar] nav > a, div[data-bar] nav .cs-dropdown > a { padding: 9px 11px !important; font-size: 14px !important; }
+      div[data-bar] .cs-menu { left: auto !important; right: -60px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -121,6 +121,7 @@
     [data-build][data-fade] [data-ch][data-caret]::after { animation: none; opacity: 0; transition: opacity .4s ease; }
     @media (max-width: 900px) {
       [data-g] { grid-template-columns: minmax(0,1fr) !important; }
+      [data-g] > * { grid-column: 1 / -1 !important; }
       [data-wc] { grid-column: 1 / -1 !important; height: 500px !important; }
       [data-h1] { font-size: 44px !important; line-height: 1.06 !important; }
       [data-hero-left] { padding: 112px 16px 48px !important; }
@@ -131,6 +132,27 @@
       [data-orbit] { zoom: .56; }
       [data-reel] { height: 340px !important; }
       [data-sec] { padding-top: 80px !important; padding-bottom: 80px !important; }
+    }
+    @media (max-width: 640px) {
+      div[data-bar] { padding: 10px 16px !important; }
+      div[data-bar] > div { grid-template-columns: auto minmax(0,1fr) !important; gap: 10px !important; }
+      div[data-bar] > div > div:last-child { display: none !important; }
+      div[data-bar] nav { justify-self: end; }
+      div[data-bar] nav > a, div[data-bar] nav .cs-dropdown > a { padding: 9px 11px !important; font-size: 14px !important; }
+      div[data-bar] .cs-menu { left: auto !important; right: -60px; }
+    }
+    @media (max-width: 900px) {
+      [data-wc] { height: auto !important; min-height: 0 !important; padding: 28px 24px 0 !important; border-radius: 24px !important; }
+      [data-wc] h3 { font-size: 22px !important; }
+      [data-wc] [data-wimg] { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; height: 240px !important; margin: 28px 0 -24px !important; flex: none; }
+      [data-g][data-logos] { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 24px 20px !important; }
+      [data-g][data-logos] > * { grid-column: auto !important; }
+      [data-g][data-logos] > span { grid-column: 1 / -1 !important; }
+      [data-tl] { padding-left: 40px !important; }
+      [data-tl] [data-tlcard] { padding: 22px 20px !important; }
+      [data-about-art] { max-width: 220px !important; }
+      [data-wc] [data-wpan] { background-position: left top !important; }
+      [data-tl][data-open] [data-tldetail] { max-height: 1200px !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       [data-build] { animation: none !important; }
@@ -253,7 +275,7 @@
     <div data-g style="display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: 32px 72px;">
       <div data-rv style="display: flex; flex-direction: column; gap: 32px;">
         <h2 data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17); text-wrap: balance;">A bit about me</h2>
-        <img src="./assets/tim-dad.webp" alt="Illustration of Tim holding his baby son" style="display: block; width: 100%; max-width: 280px; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%);">
+        <img data-about-art src="./assets/tim-dad.webp" alt="Illustration of Tim holding his baby son" style="display: block; width: 100%; max-width: 280px; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%);">
       </div>
       <div data-rv style="display: flex; flex-direction: column; gap: 20px; max-width: 62ch;">
         <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 28px; line-height: 1.32; letter-spacing: -0.01em; color: rgb(17,17,17);">Everyone in my family went into healthcare. I went into design, which turned out to be a pretty similar job.</p>
@@ -265,7 +287,7 @@
     </div>
   </section>
   <section data-screen-label="Previously at" style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 0 32px 40px;">
-    <div data-rv data-g style="display: grid; grid-template-columns: minmax(0,2fr) repeat(5, minmax(0,1fr)); align-items: center; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(17,17,17,0.1);">
+    <div data-rv data-g data-logos style="display: grid; grid-template-columns: minmax(0,2fr) repeat(5, minmax(0,1fr)); align-items: center; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(17,17,17,0.1);">
       <span style="font-family: Figtree, Geist, sans-serif; font-size: 15px; color: rgb(105,102,111);">Previously at</span>
       <div role="img" aria-label="Heidi Health" style="height: 30px; background: url(./assets/heidi-logo.png) left center / contain no-repeat;"></div>
       <div role="img" aria-label="Atlassian" style="display: flex; align-items: center; gap: 8px;"><div style="width: 24px; height: 24px; border-radius: 6px; background: url(./assets/atlassian-icon.png) center / cover no-repeat;"></div><span style="font-family: Figtree, Geist, sans-serif; font-weight: 600; font-size: 17px; color: rgb(17,17,17);">Atlassian</span></div>
