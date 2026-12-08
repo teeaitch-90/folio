@@ -109,10 +109,14 @@
     [data-build] [data-ch] { display: inline-block; transition: color .6s ease; }
     html[data-js] [data-build]:not([data-done]) [data-ch]:not([data-on]) { opacity: 0; }
     [data-build] [data-ch][data-caret] { position: relative; }
-    [data-build] [data-ch][data-caret]::after { content: ''; position: absolute; right: -0.07em; top: 0.12em; bottom: 0.06em; width: 0.07em; border-radius: 2px; background: rgb(97,85,245); animation: blink 1s steps(1) infinite; }
-    [data-build][data-pre]::before { content: ''; position: absolute; left: 0; top: 0.12em; bottom: 0.06em; width: 0.07em; border-radius: 2px; background: rgb(97,85,245); animation: blink 1s steps(1) infinite; }
-    [data-build][data-done] [data-bw] { color: rgb(97,85,245); }
-    [data-hl] { position: absolute; left: -0.06em; right: -0.04em; bottom: 0.1em; height: 0.3em; border-radius: 0.1em; background: rgba(97,85,245,0.16); transform: scaleX(0); transform-origin: left center; transition: transform .8s cubic-bezier(.65,0,.35,1); z-index: -1; }
+    [data-build] [data-ch][data-caret]::after { content: ''; position: absolute; right: -0.07em; top: 0.12em; bottom: 0.06em; width: 0.07em; border-radius: 2px; background: linear-gradient(180deg, rgb(24,104,219), rgb(226,87,159)); animation: blink 1s steps(1) infinite; }
+    [data-build][data-pre]::before { content: ''; position: absolute; left: 0; top: 0.12em; bottom: 0.06em; width: 0.07em; border-radius: 2px; background: linear-gradient(180deg, rgb(24,104,219), rgb(226,87,159)); animation: blink 1s steps(1) infinite; }
+    @property --shift { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+    @keyframes rovo { to { --shift: 111.111%; } }
+    [data-build] [data-bw] { background-image: linear-gradient(90deg, rgb(24,104,219) 0%, rgb(123,90,245) 30%, rgb(226,87,159) 60%, rgb(247,146,50) 85%, rgb(24,104,219) 100%); background-size: 1000% 100%; background-position: calc(var(--i) * 11% + var(--shift)) 0; -webkit-background-clip: text; background-clip: text; }
+    [data-build][data-done] { animation: rovo 6s linear infinite; }
+    [data-build][data-done] [data-bw] { color: transparent; }
+    [data-hl] { position: absolute; left: -0.06em; right: -0.04em; bottom: 0.1em; height: 0.3em; border-radius: 0.1em; background: linear-gradient(90deg, rgba(24,104,219,0.18), rgba(123,90,245,0.18), rgba(226,87,159,0.18), rgba(247,146,50,0.2)); transform: scaleX(0); transform-origin: left center; transition: transform .8s cubic-bezier(.65,0,.35,1); z-index: -1; }
     [data-build][data-done] [data-hl] { transform: scaleX(1); }
     [data-build][data-fade] [data-ch][data-caret]::after { animation: none; opacity: 0; transition: opacity .4s ease; }
     @media (max-width: 900px) {
@@ -129,6 +133,7 @@
       [data-sec] { padding-top: 80px !important; padding-bottom: 80px !important; }
     }
     @media (prefers-reduced-motion: reduce) {
+      [data-build] { animation: none !important; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       html[data-js] [data-rv] { opacity: 1; transform: none; filter: none; }
     }
@@ -146,7 +151,7 @@
         <a href="./index.html#work" style="display: flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 999px; font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; color: rgb(17,17,17); background: rgba(17,17,17,0); transition: background .25s ease;" style-hover="background: rgba(17,17,17,0.07); color: rgb(17,17,17);">Case studies<svg class="cs-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
         <div class="cs-menu" style="position: absolute; top: 100%; left: 50%; margin-left: -135px; padding-top: 10px; z-index: 50;">
           <div style="width: 270px; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 24px 60px -16px rgba(20,20,40,0.28);">
-            <a href="./Heidi.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Heidi Health: Integrations</a>
+            <a href="./Heidi.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Heidi Health: APAC Features &amp; Connectors</a>
             <a href="./AtlassianTeams.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Atlassian Teams</a>
             <a href="./Macquarie.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Macquarie: Broker Portal</a>
             <a href="./CommBank.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">CommBank Business Onboarding</a>
@@ -166,7 +171,7 @@
   <section data-screen-label="Hero" data-hero data-g style="position: relative; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); min-height: min(100dvh, 860px); font-family: Figtree, Geist, sans-serif;">
     <div data-hero-left style="display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 48px 72px max(32px, calc((100vw - 1200px) / 2 + 32px));">
       <div style="display: flex; flex-direction: column; gap: 30px;">
-        <h1 data-h1 data-hin style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 66px; line-height: 1.04; letter-spacing: -0.025em; color: rgb(17,17,17); text-wrap: balance;">I turn complex workflows into products people trust, <span data-build aria-label="and build them too." style="position: relative; display: inline-block; white-space: nowrap; isolation: isolate;"><span aria-hidden="true"><span data-ch>a</span><span data-ch>n</span><span data-ch>d</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch data-bw>b</span><span data-ch data-bw>u</span><span data-ch data-bw>i</span><span data-ch data-bw>l</span><span data-ch data-bw>d</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch>t</span><span data-ch>h</span><span data-ch>e</span><span data-ch>m</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch>t</span><span data-ch>o</span><span data-ch>o</span><span data-ch>.</span></span><span data-hl aria-hidden="true"></span></span></h1>
+        <h1 data-h1 data-hin style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 66px; line-height: 1.04; letter-spacing: -0.025em; color: rgb(17,17,17); text-wrap: balance;">I turn complex workflows into products people trust, <span data-build aria-label="and build them too." style="position: relative; display: inline-block; white-space: nowrap; isolation: isolate;"><span aria-hidden="true"><span data-ch>a</span><span data-ch>n</span><span data-ch>d</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch data-bw style="--i: 0;">b</span><span data-ch data-bw style="--i: 1;">u</span><span data-ch data-bw style="--i: 2;">i</span><span data-ch data-bw style="--i: 3;">l</span><span data-ch data-bw style="--i: 4;">d</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch>t</span><span data-ch>h</span><span data-ch>e</span><span data-ch>m</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch>t</span><span data-ch>o</span><span data-ch>o</span><span data-ch>.</span></span><span data-hl aria-hidden="true"></span></span></h1>
         <p data-hin style="margin: 0; max-width: 54ch; font-family: Figtree, Geist, sans-serif; font-size: 19px; line-height: 1.58; color: rgb(81,79,86); animation-delay: .1s;">Senior product designer with 10+ years across banking, enterprise software and clinical AI. I design AI experiences and work with agents to build, ship and spar on product ideas, which leaves more of my time for the complex problems.</p>
         <div data-hin style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; animation-delay: .2s;">
           <a href="#work" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: rgb(17,17,17); color: rgb(255,255,255); font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 17px; white-space: nowrap; transition: background .25s ease;" style-hover="background: rgb(97,85,245); color: rgb(255,255,255);">View my work</a>
@@ -246,11 +251,16 @@
 
   <section id="about" data-sec data-screen-label="About" style="scroll-margin-top: 80px; width: 1200px; max-width: 100%; margin: 0 auto; padding: 140px 32px 80px; font-family: Figtree, Geist, sans-serif;">
     <div data-g style="display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: 32px 72px;">
-      <h2 data-rv data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17); text-wrap: balance;">A bit about me</h2>
+      <div data-rv style="display: flex; flex-direction: column; gap: 32px;">
+        <h2 data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17); text-wrap: balance;">A bit about me</h2>
+        <img src="./assets/tim-dad.webp" alt="Illustration of Tim holding his baby son" style="display: block; width: 100%; max-width: 280px; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%);">
+      </div>
       <div data-rv style="display: flex; flex-direction: column; gap: 20px; max-width: 62ch;">
         <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 28px; line-height: 1.32; letter-spacing: -0.01em; color: rgb(17,17,17);">Everyone in my family went into healthcare. I went into design, which turned out to be a pretty similar job.</p>
         <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.65; color: rgb(81,79,86);">Listen properly, figure out what&rsquo;s actually going on, fix that. I just liked the making part more, where one good decision can make the day better for thousands of people.</p>
+        <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.65; color: rgb(81,79,86);">Like a good GP, I&rsquo;ve learned the symptom people describe isn&rsquo;t always the problem. I do my best work when the brief is fuzzy, or doesn&rsquo;t exist yet: pulling on loose threads until the real problem shows up, then naming it so the team can solve it.</p>
         <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.65; color: rgb(81,79,86);">I&rsquo;ve worked across banking apps, enterprise tooling, design systems and clinical AI. Different rooms, same job: start where the customer actually is, work backwards, and ship something that holds up. These days that means treating AI as something that makes the product better, not just newer.</p>
+        <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.65; color: rgb(81,79,86);">Outside work, I&rsquo;m a brand-new dad, which is the most ambiguous problem I&rsquo;ve taken on yet: no brief, no documentation, and a very vocal stakeholder.</p>
       </div>
     </div>
   </section>
@@ -278,7 +288,7 @@
             <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
               <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
                 <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Heidi Health</span>
-                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior Product Designer: Integrations</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>Feb 2026 - Current</span></span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior Product Designer: APAC Features &amp; Connectors</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>Feb 2026 - Current</span></span>
               </div>
               <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
             </div>
@@ -394,6 +404,31 @@
           </div>
         </div>
     </div>
+  </section>
+  <section data-sec data-screen-label="Kind words" style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 0 32px 140px; font-family: Figtree, Geist, sans-serif;">
+    <div data-rv style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;">
+      <h2 data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17);">Kind words</h2>
+      <p style="margin: 0; max-width: 56ch; font-family: Figtree, Geist, sans-serif; font-size: 19px; line-height: 1.58; color: rgb(81,79,86);">From people I&rsquo;ve built, shipped and grown with.</p>
+    </div>
+    <figure data-rv data-g style="margin: 0 0 18px; padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: rgb(243,233,221); display: grid; grid-template-columns: minmax(0,8fr) minmax(0,3fr); gap: 28px 48px; align-items: end;">
+      <blockquote style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.28; letter-spacing: -0.015em; color: rgb(17,17,17); text-wrap: pretty;">&ldquo;Tim brings a great balance of creativity and pragmatism to his work&hellip; never afraid to roll up his sleeves, wear multiple hats, and step outside his role to help the team succeed.&rdquo;</blockquote>
+      <figcaption style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 600; font-size: 16px; color: rgb(17,17,17);">Kelly Nguyen</span><span style="font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(81,79,86);">Product, Heidi Health</span></figcaption>
+    </figure>
+    <div data-g style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px;">
+        <figure data-rv style="margin: 0; padding: 28px; border-radius: 24px; background: rgb(255,255,255); box-shadow: 0 0 0 1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 28px;">
+          <blockquote style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 18px; line-height: 1.55; color: rgb(17,17,17); text-wrap: pretty;">&ldquo;Tim is not only a master of end-to-end product design but also possesses a unique ability to collaborate effectively with multidisciplinary teams and manage stakeholders at all levels.&rdquo;</blockquote>
+          <figcaption style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(17,17,17,0.08);"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 600; font-size: 15px; color: rgb(17,17,17);">Sue Khoo</span><span style="font-family: Figtree, Geist, sans-serif; font-size: 14px; line-height: 1.4; color: rgb(105,102,111);">Strategy &amp; Product Experience Leader, worked with Tim at Macquarie</span></figcaption>
+        </figure>
+        <figure data-rv style="margin: 0; padding: 28px; border-radius: 24px; background: rgb(255,255,255); box-shadow: 0 0 0 1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 28px;">
+          <blockquote style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 18px; line-height: 1.55; color: rgb(17,17,17); text-wrap: pretty;">&ldquo;A remarkable mentor to me&hellip; Tim&rsquo;s willingness to invest time in my growth has made a profound impact on my professional development.&rdquo;</blockquote>
+          <figcaption style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(17,17,17,0.08);"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 600; font-size: 15px; color: rgb(17,17,17);">Indie Fernando</span><span style="font-family: Figtree, Geist, sans-serif; font-size: 14px; line-height: 1.4; color: rgb(105,102,111);">Product Designer, mentored by Tim at Macquarie</span></figcaption>
+        </figure>
+        <figure data-rv style="margin: 0; padding: 28px; border-radius: 24px; background: rgb(255,255,255); box-shadow: 0 0 0 1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 28px;">
+          <blockquote style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 18px; line-height: 1.55; color: rgb(17,17,17); text-wrap: pretty;">&ldquo;His design thinking and explorations are so thorough&hellip; Tim is a true advocate for users through design.&rdquo;</blockquote>
+          <figcaption style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(17,17,17,0.08);"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 600; font-size: 15px; color: rgb(17,17,17);">Vernon Laquindanum</span><span style="font-family: Figtree, Geist, sans-serif; font-size: 14px; line-height: 1.4; color: rgb(105,102,111);">Senior UX Writer, worked with Tim at Atlassian</span></figcaption>
+        </figure>
+    </div>
+    <div data-rv style="margin-top: 28px;"><a href="https://www.linkedin.com/in/timtianlehe/details/recommendations/" target="_blank" rel="noopener" style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 17px; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; transition: color .2s ease;" style-hover="color: rgb(97,85,245);">Read all recommendations on LinkedIn</a></div>
   </section>
     <footer style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); font-family: Geist, sans-serif; font-size: 14px; color: rgb(96,95,90);">
       <span>Tim He, Product Designer</span>
