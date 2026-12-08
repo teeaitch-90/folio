@@ -42,6 +42,14 @@ var SITE_PASSWORD = "tim2026";
   var LOGO = '<svg width="28" height="27" viewBox="0 0 115 112" fill="none" aria-hidden="true" style="display:block"><path d="M115 102C115 107.523 110.523 112 105 112L10 112C4.47715 112 0 107.523 0 102L0 10C0 4.47716 4.47715 0 10 0L105 0C110.523 0 115 4.47715 115 10L115 102Z" fill="rgb(17,17,17)"/><circle cx="56.96" cy="55.96" r="30.96" stroke="white" stroke-width="2.88"/><path d="M56.9592 53.08L57.0038 86.021" stroke-width="2.88" stroke-linecap="square" stroke="white"/><path d="M39.6809 30.76V80.44" stroke-width="2.88" stroke-linecap="square" stroke="white"/><path d="M73.5208 30.04V79.72" stroke-width="2.88" stroke-linecap="square" stroke="white"/><path d="M39.6797 53.08H73.5197" stroke-width="2.88" stroke-linecap="square" stroke="white"/></svg>';
   var ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:block"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  function track(name) {
+    var tries = 0;
+    (function go() {
+      if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (x) {} }
+      else if (tries++ < 40) setTimeout(go, 250);
+    })();
+  }
+
   function build() {
     if (document.getElementById("__gate")) return;
     var head = document.head || document.documentElement;
@@ -78,6 +86,7 @@ var SITE_PASSWORD = "tim2026";
       e.preventDefault();
       if (input.value === SITE_PASSWORD) {
         try { sessionStorage.setItem(KEY, "yes"); } catch (x) {}
+        track("gate-unlocked");
         wrap.style.transition = "opacity .35s ease";
         wrap.style.opacity = "0";
         setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); if (st.parentNode) st.parentNode.removeChild(st); }, 380);
@@ -91,6 +100,7 @@ var SITE_PASSWORD = "tim2026";
 
     (document.body || document.documentElement).appendChild(wrap);
     setTimeout(function () { input.focus(); }, 50);
+    track("gate-shown");
   }
 
   if (document.body) build();
