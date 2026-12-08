@@ -106,6 +106,15 @@
     [data-cur][data-tap] svg { transform: scale(.86) rotate(-4deg); }
     [data-cur-label] { transition: opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1), background .4s ease; transform-origin: top left; }
     [data-cur-label][data-hide] { opacity: 0; transform: scale(.7); }
+    [data-build] [data-ch] { display: inline-block; transition: color .6s ease; }
+    html[data-js] [data-build]:not([data-done]) [data-ch]:not([data-on]) { opacity: 0; }
+    [data-build] [data-ch][data-caret] { position: relative; }
+    [data-build] [data-ch][data-caret]::after { content: ''; position: absolute; right: -0.07em; top: 0.12em; bottom: 0.06em; width: 0.07em; border-radius: 2px; background: rgb(97,85,245); animation: blink 1s steps(1) infinite; }
+    [data-build][data-pre]::before { content: ''; position: absolute; left: 0; top: 0.12em; bottom: 0.06em; width: 0.07em; border-radius: 2px; background: rgb(97,85,245); animation: blink 1s steps(1) infinite; }
+    [data-build][data-done] [data-bw] { color: rgb(97,85,245); }
+    [data-hl] { position: absolute; left: -0.06em; right: -0.04em; bottom: 0.1em; height: 0.3em; border-radius: 0.1em; background: rgba(97,85,245,0.16); transform: scaleX(0); transform-origin: left center; transition: transform .8s cubic-bezier(.65,0,.35,1); z-index: -1; }
+    [data-build][data-done] [data-hl] { transform: scaleX(1); }
+    [data-build][data-fade] [data-ch][data-caret]::after { animation: none; opacity: 0; transition: opacity .4s ease; }
     @media (max-width: 900px) {
       [data-g] { grid-template-columns: minmax(0,1fr) !important; }
       [data-wc] { grid-column: 1 / -1 !important; height: 500px !important; }
@@ -157,7 +166,7 @@
   <section data-screen-label="Hero" data-hero data-g style="position: relative; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); min-height: min(100dvh, 860px); font-family: Figtree, Geist, sans-serif;">
     <div data-hero-left style="display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 48px 72px max(32px, calc((100vw - 1200px) / 2 + 32px));">
       <div style="display: flex; flex-direction: column; gap: 30px;">
-        <h1 data-h1 data-hin style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 66px; line-height: 1.04; letter-spacing: -0.025em; color: rgb(17,17,17); text-wrap: balance;">I turn complex workflows into products people trust, and build them too.</h1>
+        <h1 data-h1 data-hin style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 66px; line-height: 1.04; letter-spacing: -0.025em; color: rgb(17,17,17); text-wrap: balance;">I turn complex workflows into products people trust, <span data-build aria-label="and build them too." style="position: relative; display: inline-block; white-space: nowrap; isolation: isolate;"><span aria-hidden="true"><span data-ch>a</span><span data-ch>n</span><span data-ch>d</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch data-bw>b</span><span data-ch data-bw>u</span><span data-ch data-bw>i</span><span data-ch data-bw>l</span><span data-ch data-bw>d</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch>t</span><span data-ch>h</span><span data-ch>e</span><span data-ch>m</span><span data-ch data-sp style="width: 0.26em;"></span><span data-ch>t</span><span data-ch>o</span><span data-ch>o</span><span data-ch>.</span></span><span data-hl aria-hidden="true"></span></span></h1>
         <p data-hin style="margin: 0; max-width: 54ch; font-family: Figtree, Geist, sans-serif; font-size: 19px; line-height: 1.58; color: rgb(81,79,86); animation-delay: .1s;">Senior product designer with 10+ years across banking, enterprise software and clinical AI. I design AI experiences and work with agents to build, ship and spar on product ideas, which leaves more of my time for the complex problems.</p>
         <div data-hin style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; animation-delay: .2s;">
           <a href="#work" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: rgb(17,17,17); color: rgb(255,255,255); font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 17px; white-space: nowrap; transition: background .25s ease;" style-hover="background: rgb(97,85,245); color: rgb(255,255,255);">View my work</a>
@@ -483,6 +492,27 @@ class Component extends DCLogic {
       e.preventDefault(); self.setTab(g, +t.getAttribute('data-tab'));
     };
     document.addEventListener('click', this.onClick);
+    var bld = document.querySelector('[data-build]');
+    if (bld) {
+      var chs = q('[data-ch]', bld);
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (rm) { bld.setAttribute('data-done', ''); }
+      else {
+        bld.setAttribute('data-pre', '');
+        var k = 0;
+        self.bldT = setTimeout(function step() {
+          bld.removeAttribute('data-pre');
+          if (k > 0) chs[k - 1].removeAttribute('data-caret');
+          chs[k].setAttribute('data-on', ''); chs[k].setAttribute('data-caret', '');
+          k++;
+          if (k < chs.length) { self.bldT = setTimeout(step, chs[k - 1].hasAttribute('data-sp') ? 90 : 55 + Math.random() * 45); }
+          else {
+            self.bldT = setTimeout(function () { bld.setAttribute('data-done', ''); }, 250);
+            self.bldT2 = setTimeout(function () { bld.setAttribute('data-fade', ''); }, 3600);
+          }
+        }, 1300);
+      }
+    }
     var cur = document.querySelector('[data-cur]'), lab = document.querySelector('[data-cur-label]');
     if (cur && lab) {
       var stops = [
@@ -576,7 +606,7 @@ class Component extends DCLogic {
     document.removeEventListener('click', this.onClick);
     document.removeEventListener('click', this.onTl);
     [this.boot, this.tabT, this.spotT, this.searchT, this.leverT, this.loopT].forEach(clearInterval);
-    clearTimeout(this.curT);
+    clearTimeout(this.curT); clearTimeout(this.bldT); clearTimeout(this.bldT2);
   }
 }
 </script>
