@@ -11,7 +11,7 @@
 <helmet>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -30,6 +30,8 @@
     @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
     @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     @keyframes pulse { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    [data-hin] { animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
     [data-hw] { animation: blurUp 1.2s cubic-bezier(.16,1,.3,1) both; }
     [data-aura] { animation: aura 48s linear infinite; }
     [data-leak] { animation: drift 16s ease-in-out infinite; }
@@ -88,10 +90,23 @@
     [data-loop][data-play] [data-tnode] { opacity: 1; transform: none; }
     [data-loop] [data-elbow] { transform: scaleY(0); transform-origin: top center; transition: transform .6s cubic-bezier(.16,1,.3,1); transition-delay: inherit; }
     [data-loop][data-play] [data-elbow] { transform: none; }
+    [data-tl] [data-tldetail] { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s cubic-bezier(.16,1,.3,1), opacity .4s ease, padding-top .5s cubic-bezier(.16,1,.3,1); }
+    [data-tl][data-open] [data-tldetail] { max-height: 420px; opacity: 1; padding-top: 18px; }
+    [data-tl] [data-tlcard] { transition: box-shadow .4s ease, transform .4s cubic-bezier(.16,1,.3,1); }
+    [data-tl]:hover [data-tlcard] { transform: translateX(4px); }
+    [data-tl][data-open] [data-tlcard] { box-shadow: 0 0 0 1px rgba(17,17,17,0.14), 0 30px 60px -30px rgba(17,17,17,0.25) !important; }
+    [data-tl] [data-tlchev] { transition: transform .4s cubic-bezier(.16,1,.3,1), background .3s ease, color .3s ease; }
+    [data-tl][data-open] [data-tlchev] { transform: rotate(180deg); background: rgb(17,17,17) !important; color: rgb(255,255,255) !important; }
+    [data-tl] [data-tldot] { transition: background .4s ease, box-shadow .4s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+    [data-tl][data-passed] [data-tldot] { background: rgb(17,17,17) !important; box-shadow: 0 0 0 5px rgba(17,17,17,0.08) !important; transform: scale(1.1); }
+    [data-tl] [data-tlco] { transition: color .3s ease; }
+    [data-tl][data-open] [data-tlco] { color: rgb(17,17,17); }
     @media (max-width: 900px) {
       [data-g] { grid-template-columns: minmax(0,1fr) !important; }
       [data-wc] { grid-column: 1 / -1 !important; height: 500px !important; }
-      [data-h1] { font-size: 52px !important; }
+      [data-h1] { font-size: 44px !important; line-height: 1.06 !important; }
+      [data-hero-left] { padding: 112px 16px 48px !important; }
+      [data-hero-panel] { min-height: 380px !important; border-radius: 28px !important; margin: 0 16px; }
       [data-h2] { font-size: 36px !important; }
       [data-quote] { font-size: 30px !important; }
       [data-hide-sm] { display: none !important; }
@@ -117,6 +132,7 @@
         <a href="./index.html#work" style="display: flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 999px; font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; color: rgb(17,17,17); background: rgba(17,17,17,0); transition: background .25s ease;" style-hover="background: rgba(17,17,17,0.07); color: rgb(17,17,17);">Case studies<svg class="cs-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
         <div class="cs-menu" style="position: absolute; top: 100%; left: 50%; margin-left: -135px; padding-top: 10px; z-index: 50;">
           <div style="width: 270px; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 24px 60px -16px rgba(20,20,40,0.28);">
+            <a href="./Heidi.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Heidi Health: Integrations</a>
             <a href="./AtlassianTeams.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Atlassian Teams</a>
             <a href="./Macquarie.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">Macquarie: Broker Portal</a>
             <a href="./CommBank.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-family: Geist, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; color: rgb(17,17,17); white-space: nowrap; transition: background .2s ease;" style-hover="background: rgba(17,17,17,0.05); color: rgb(17,17,17);">CommBank Business Onboarding</a>
@@ -124,7 +140,7 @@
           </div>
         </div>
       </div>
-      <a href="./About.dc.html" style="padding: 9px 15px; border-radius: 999px; font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; color: rgb(17,17,17); background: rgba(17,17,17,0); transition: background .25s ease;" style-hover="background: rgba(17,17,17,0.07); color: rgb(17,17,17);">About</a>
+      <a href="#about" style="padding: 9px 15px; border-radius: 999px; font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; color: rgb(17,17,17); background: rgba(17,17,17,0); transition: background .25s ease;" style-hover="background: rgba(17,17,17,0.07); color: rgb(17,17,17);">About</a>
     </nav>
     <div style="justify-self: end; display: flex; align-items: center; gap: 6px;">
       <a data-hide-sm href="./assets/TimHe_CV_26.pdf" download target="_blank" style="padding: 10px 14px; font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; color: rgb(17,17,17); white-space: nowrap;" style-hover="color: rgb(97,85,245);">Download CV</a>
@@ -133,43 +149,38 @@
   </div>
 </div>
 
-  <section data-screen-label="Hero" style="position: relative; padding: 176px 32px 40px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden;">
-      <div data-leak style="position: absolute; left: 4%; top: 2%; width: 560px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,232,196,0.95), rgba(255,232,196,0)); filter: blur(18px);"></div>
-      <div data-leak style="position: absolute; right: 2%; top: 14%; width: 460px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(226,222,255,0.9), rgba(226,222,255,0)); filter: blur(22px); animation-delay: -6s;"></div>
-      <div data-leak style="position: absolute; left: 34%; top: 30%; width: 380px; height: 160px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.9), rgba(255,255,255,0)); filter: blur(16px); animation-delay: -11s;"></div>
-    </div>
-    <h1 data-h1 aria-label="Hi, I&rsquo;m Tim. Product Designer and builder." style="position: relative; margin: 0; max-width: 1000px; font-family: Geist, sans-serif; font-weight: 500; font-size: 92px; line-height: 1.02; letter-spacing: -0.05em; color: rgb(17,17,17); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 0.22em;">
-      <span data-hw style="display: inline-block; animation-delay: 0.1s;">Hi,</span><span data-hw style="display: inline-block; animation-delay: 0.17s;">I&rsquo;m</span><span data-hw style="display: inline-block; animation-delay: 0.24s;">Tim.</span><span style="flex-basis: 100%; height: 0;"></span><span data-hw style="display: inline-block; animation-delay: 0.34s;">Product</span><span data-hw style="display: inline-block; animation-delay: 0.41s;">Designer</span><span data-hw style="display: inline-block; animation-delay: 0.5s; ">and</span><span data-hw style="display: inline-block; animation-delay: 0.57s; ">builder.</span>
-    </h1>
-    <p data-hw style="position: relative; margin: 32px 0 0; max-width: 600px; font-family: Geist, sans-serif; font-weight: 400; font-size: 20px; line-height: 1.55; color: rgb(96,95,90); text-wrap: pretty; animation-delay: .75s;">Senior Product Designer with 10 years+ experience across tech, finance and healthcare. Delivering and building solutions through design thinking and AI with real results.</p>
-    <div data-hw style="position: relative; margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; animation-delay: .9s;">
-      <a href="#work"  style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: rgb(17,17,17); color: rgb(255,255,255); font-family: Geist, sans-serif; font-weight: 500; font-size: 16px; line-height: 1; white-space: nowrap; transition: background .3s ease, transform .3s ease;" style-hover="background: rgb(97,85,245); color: rgb(255,255,255); transform: translateY(-1px);">See recent work<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="display: block;"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-      <a href="./About.dc.html"  style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: rgb(255,255,255); color: rgb(17,17,17); box-shadow: inset 0 0 0 1px rgba(17,17,17,0.1); font-family: Geist, sans-serif; font-weight: 500; font-size: 16px; line-height: 1; white-space: nowrap; transition: box-shadow .3s ease, transform .3s ease;" style-hover="color: rgb(17,17,17); box-shadow: inset 0 0 0 1px rgba(17,17,17,0.3); transform: translateY(-1px);">About me</a>
-    </div>
-    <div data-hw style="position: relative; width: 1200px; max-width: 100%; margin-top: 88px; animation-delay: 1.05s;">
-      <div aria-hidden="true" data-aura style="position: absolute; left: 50%; top: 50%; width: 110%; height: 110%; border-radius: 50%; opacity: 1; background: radial-gradient(closest-side at 30% 40%, rgba(97,85,245,0.55), rgba(97,85,245,0) 72%), radial-gradient(closest-side at 72% 34%, rgba(255,128,186,0.45), rgba(255,128,186,0) 72%), radial-gradient(closest-side at 62% 74%, rgba(255,184,116,0.5), rgba(255,184,116,0) 72%), radial-gradient(closest-side at 34% 72%, rgba(110,190,255,0.45), rgba(110,190,255,0) 72%); filter: blur(48px); pointer-events: none;"></div>
-      <div data-tabs data-seg style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px;">
-        <div style="max-width: 100%; overflow-x: auto; scrollbar-width: none; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 10px 30px -12px rgba(20,20,40,0.2);"><button data-tab="0" style="position: relative; flex: none; padding: 12px 20px; border: none; border-radius: 999px; background: transparent; color: rgb(96,95,90); font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; cursor: pointer; overflow: hidden;"><span data-prog style="position: absolute; inset: 0; background: rgba(255,255,255,0.16);"></span><span style="position: relative;">Atlassian: Teams</span></button><button data-tab="1" style="position: relative; flex: none; padding: 12px 20px; border: none; border-radius: 999px; background: transparent; color: rgb(96,95,90); font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; cursor: pointer; overflow: hidden;"><span data-prog style="position: absolute; inset: 0; background: rgba(255,255,255,0.16);"></span><span style="position: relative;">Macquarie: Broker Portal</span></button><button data-tab="2" style="position: relative; flex: none; padding: 12px 20px; border: none; border-radius: 999px; background: transparent; color: rgb(96,95,90); font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; cursor: pointer; overflow: hidden;"><span data-prog style="position: absolute; inset: 0; background: rgba(255,255,255,0.16);"></span><span style="position: relative;">CommBank: Onboarding</span></button><button data-tab="3" style="position: relative; flex: none; padding: 12px 20px; border: none; border-radius: 999px; background: transparent; color: rgb(96,95,90); font-family: Geist, sans-serif; font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; cursor: pointer; overflow: hidden;"><span data-prog style="position: absolute; inset: 0; background: rgba(255,255,255,0.16);"></span><span style="position: relative;">Westpac: GEL</span></button></div>
-        <div style="width: 100%; padding: 8px; border-radius: 24px; background: rgba(255,255,255,0.6); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); box-shadow: 0 0 0 1px rgba(255,255,255,0.7), 0 0 0 1px rgba(0,0,0,0.05), 0 50px 120px -40px rgba(50,40,110,0.45);">
-        <div data-reel style="position: relative; height: 620px; border-radius: 14px; overflow: hidden; background: rgb(255,255,255); box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
-            <a data-pane="0" href="./AtlassianTeams.dc.html" aria-label="Open Atlassian: Teams" style="position: absolute; inset: 0; display: block;"><div data-pan style="position: absolute; inset: 0; background: rgb(255,255,255) url(./assets/teams-preview.png) center top / cover no-repeat;"></div></a>
-            <a data-pane="1" href="./Macquarie.dc.html" aria-label="Open Macquarie: Broker Portal" style="position: absolute; inset: 0; display: block;"><div data-pan style="position: absolute; inset: 0; background: rgb(255,255,255) url(./assets/macquarie-preview.png) center top / cover no-repeat;"></div></a>
-            <a data-pane="2" href="./CommBank.dc.html" aria-label="Open CommBank: Onboarding" style="position: absolute; inset: 0; display: block;"><div data-pan style="position: absolute; inset: 0; background: rgb(255,255,255) url(./assets/cba-screen-v3.png) center top / cover no-repeat;"></div></a>
-            <a data-pane="3" href="./Westpac.dc.html" aria-label="Open Westpac: GEL" style="position: absolute; inset: 0; display: block;"><div data-pan style="position: absolute; inset: 0; background: rgb(255,255,255) url(./assets/westpac-preview.png) center top / cover no-repeat;"></div></a>
-        </div>
+  <section data-screen-label="Hero" data-hero data-g style="position: relative; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); min-height: min(100dvh, 860px); font-family: Figtree, Geist, sans-serif;">
+    <div data-hero-left style="display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 48px 72px max(32px, calc((100vw - 1200px) / 2 + 32px));">
+      <div style="display: flex; flex-direction: column; gap: 30px;">
+        <h1 data-h1 data-hin style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 66px; line-height: 1.04; letter-spacing: -0.025em; color: rgb(17,17,17); text-wrap: balance;">I turn complex workflows into products people trust, and build them too.</h1>
+        <p data-hin style="margin: 0; max-width: 54ch; font-family: Figtree, Geist, sans-serif; font-size: 19px; line-height: 1.58; color: rgb(81,79,86); animation-delay: .1s;">Senior product designer with 10+ years across banking, enterprise software and clinical AI. I design AI experiences and work with agents to build, ship and spar on product ideas, which leaves more of my time for the complex problems.</p>
+        <div data-hin style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; animation-delay: .2s;">
+          <a href="#work" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: rgb(17,17,17); color: rgb(255,255,255); font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 17px; white-space: nowrap; transition: background .25s ease;" style-hover="background: rgb(97,85,245); color: rgb(255,255,255);">View my work</a>
+          <a href="#about" style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 17px; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; transition: color .2s ease;" style-hover="color: rgb(97,85,245);">Read my story</a>
         </div>
       </div>
+    </div>
+    <div data-hero-panel data-hin style="position: relative; min-height: 560px; border-radius: 0 0 0 40px; overflow: hidden; background: rgb(243,233,221); animation-delay: .15s;">
+      <img src="./assets/tim-choco.webp" alt="Illustration of Tim holding his fluffy cat, Choco" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block;">
     </div>
   </section>
 
   <section id="work" data-sec data-screen-label="Recent work" style="scroll-margin-top: 80px; width: 1200px; max-width: 100%; margin: 0 auto; padding: 140px 32px 120px; display: flex; flex-direction: column; gap: 56px;">
-    <div data-rv style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
-      <span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Case studies</span>
-      <h2 data-h2 style="margin: 0; font-family: Geist, sans-serif; font-weight: 500; font-size: 54px; line-height: 1.05; letter-spacing: -0.04em; color: rgb(17,17,17); text-wrap: balance;">Recent work</h2>
-      <p style="margin: 0; font-family: Geist, sans-serif; font-size: 19px; line-height: 1.55; color: rgb(96,95,90);">These are some of my most recent works that I delivered</p>
+    <div data-rv style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px;">
+      <h2 data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17);">Recent work</h2>
+      <p style="margin: 0; max-width: 56ch; font-family: Figtree, Geist, sans-serif; font-size: 19px; line-height: 1.58; color: rgb(81,79,86);">Products I&rsquo;ve designed and shipped across clinical AI, enterprise software and banking.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 20px;">
+      <a data-wc data-rv href="./Heidi.dc.html" style="grid-column: span 12; position: relative; height: 720px; border-radius: 30px; background: rgb(253,249,200); overflow: hidden; display: flex; flex-direction: column; padding: 36px 36px 0; color: rgb(17,17,17);">
+        <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;">
+          <div style="display: flex; flex-direction: column; gap: 18px; max-width: 620px;">
+            <div style="height: 30px; display: flex; align-items: center;"><div style="width: 104px; height: 30px; background: url(./assets/heidi-logo.png) left center / contain no-repeat;"></div></div>
+            <h3 style="margin: 0; font-family: Geist, sans-serif; font-weight: 500; font-size: 28px; line-height: 1.18; letter-spacing: -0.025em; color: rgb(17,17,17); text-wrap: pretty;">Integrations: Fitting an AI care partner into how clinics actually work</h3>
+          </div>
+          <span data-go style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: rgb(255,255,255); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="display: block;"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </div>
+        <div data-wimg style="position: absolute; left: 36px; right: 36px; bottom: -48px; height: 520px; border-radius: 16px; overflow: hidden; background: rgb(255,255,255); box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 30px 60px -24px rgba(30,30,60,0.3);"><div data-wpan style="position: absolute; inset: 0; background: rgb(255,255,255) url(./assets/heidi-app.webp) center top / cover no-repeat;"></div></div>
+      </a>
       <a data-wc data-rv href="./AtlassianTeams.dc.html" style="grid-column: span 7; position: relative; height: 620px; border-radius: 30px; background: rgb(226,233,248); overflow: hidden; display: flex; flex-direction: column; padding: 36px 36px 0; color: rgb(17,17,17); transition-delay: 0.1s;">
         <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;">
           <div style="display: flex; flex-direction: column; gap: 18px; max-width: 480px;">
@@ -213,17 +224,155 @@
     </div>
   </section>
 
-  <section data-sec data-screen-label="About" style="position: relative; padding: 140px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px;">
-    <div data-rv><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">About me</span></div>
-    <p data-quote style="margin: 0; max-width: 1000px; font-family: Geist, sans-serif; font-weight: 500; font-size: 60px; line-height: 1.1; letter-spacing: -0.04em; color: rgb(17,17,17); text-wrap: balance;"><span data-w style="opacity: 0.16; transition: opacity .2s linear;">Blending</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">creative</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">problem</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">solving</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">with</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">complex</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">data</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">mining</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">to</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">back</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">it</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">up</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">is</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;">my</span> <span data-w style="opacity: 0.16; transition: opacity .2s linear;  color: rgb(97,85,245);">superpower.</span></p>
-    <div style="width: 100%; max-width: 1000px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px; text-align: left;"><div data-rv style="transition-delay: 0s; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(17,17,17,0.9);"><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 22px; line-height: 1; letter-spacing: -0.03em; color: rgb(17,17,17);">Frame</span><span style="font-family: Geist, sans-serif; font-size: 15px; line-height: 1.45; color: rgb(80,79,75); text-wrap: pretty;">Define the problem and what success looks like.</span></div><div data-rv style="transition-delay: 0.12s; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(17,17,17,0.9);"><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 22px; line-height: 1; letter-spacing: -0.03em; color: rgb(17,17,17);">Design</span><span style="font-family: Geist, sans-serif; font-size: 15px; line-height: 1.45; color: rgb(80,79,75); text-wrap: pretty;">Explore, test and shape the solution.</span></div><div data-rv style="transition-delay: 0.24s; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(17,17,17,0.9);"><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 22px; line-height: 1; letter-spacing: -0.03em; color: rgb(17,17,17);">Build</span><span style="font-family: Geist, sans-serif; font-size: 15px; line-height: 1.45; color: rgb(80,79,75); text-wrap: pretty;">Prototype and build alongside engineers and AI.</span></div><div data-rv style="transition-delay: 0.36s; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(17,17,17,0.9);"><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 22px; line-height: 1; letter-spacing: -0.03em; color: rgb(17,17,17);">Ship</span><span style="font-family: Geist, sans-serif; font-size: 15px; line-height: 1.45; color: rgb(80,79,75); text-wrap: pretty;">Release it to real users.</span></div><div data-rv style="transition-delay: 0.48s; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(17,17,17,0.9);"><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 22px; line-height: 1; letter-spacing: -0.03em; color: rgb(17,17,17);">Monitor</span><span style="font-family: Geist, sans-serif; font-size: 15px; line-height: 1.45; color: rgb(80,79,75); text-wrap: pretty;">Track the data and keep improving it.</span></div></div>
-    <div data-rv><a href="./About.dc.html"  style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: rgb(255,255,255); color: rgb(17,17,17); box-shadow: inset 0 0 0 1px rgba(17,17,17,0.1); font-family: Geist, sans-serif; font-weight: 500; font-size: 16px; line-height: 1; white-space: nowrap; transition: box-shadow .3s ease, transform .3s ease;" style-hover="color: rgb(17,17,17); box-shadow: inset 0 0 0 1px rgba(17,17,17,0.3); transform: translateY(-1px);">Read more about me<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="display: block;"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+  <section id="about" data-sec data-screen-label="About" style="scroll-margin-top: 80px; width: 1200px; max-width: 100%; margin: 0 auto; padding: 140px 32px 80px; font-family: Figtree, Geist, sans-serif;">
+    <div data-g style="display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: 32px 72px;">
+      <h2 data-rv data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17); text-wrap: balance;">A bit about me</h2>
+      <div data-rv style="display: flex; flex-direction: column; gap: 20px; max-width: 62ch;">
+        <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 28px; line-height: 1.32; letter-spacing: -0.01em; color: rgb(17,17,17);">Everyone in my family went into healthcare. I went into design, which turned out to be a pretty similar job.</p>
+        <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.65; color: rgb(81,79,86);">Listen properly, figure out what&rsquo;s actually going on, fix that. I just liked the making part more, where one good decision can make the day better for thousands of people.</p>
+        <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.65; color: rgb(81,79,86);">I&rsquo;ve worked across banking apps, enterprise tooling, design systems and clinical AI. Different rooms, same job: start where the customer actually is, work backwards, and ship something that holds up. These days that means treating AI as something that makes the product better, not just newer.</p>
+      </div>
+    </div>
   </section>
-
-      <section data-screen-label="Logos" style="padding: 0 0 140px; display: flex; flex-direction: column; align-items: center; gap: 28px;">
-    <div data-rv><span style="font-family: Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Where I&rsquo;ve worked</span></div>
-    <div data-mqwrap style="width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent); mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);">
-      <div data-mq style="display: flex; width: max-content;"><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 104px; height: 30px; background: url(./assets/heidi-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 8px; background: url(./assets/atlassian-icon.png) center / cover no-repeat;"></div><span style="font-family: Geist, sans-serif; font-weight: 600; font-size: 20px; color: rgb(17,17,17);">Atlassian</span></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 140px; height: 26px; background: url(./assets/macquarie-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 130px; height: 30px; background: url(./assets/commbank-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 110px; height: 34px; background: url(./casestudies-westpac/assets/westpac-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 104px; height: 30px; background: url(./assets/heidi-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 8px; background: url(./assets/atlassian-icon.png) center / cover no-repeat;"></div><span style="font-family: Geist, sans-serif; font-weight: 600; font-size: 20px; color: rgb(17,17,17);">Atlassian</span></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 140px; height: 26px; background: url(./assets/macquarie-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 130px; height: 30px; background: url(./assets/commbank-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 110px; height: 34px; background: url(./casestudies-westpac/assets/westpac-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 104px; height: 30px; background: url(./assets/heidi-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 8px; background: url(./assets/atlassian-icon.png) center / cover no-repeat;"></div><span style="font-family: Geist, sans-serif; font-weight: 600; font-size: 20px; color: rgb(17,17,17);">Atlassian</span></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 140px; height: 26px; background: url(./assets/macquarie-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 130px; height: 30px; background: url(./assets/commbank-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 110px; height: 34px; background: url(./casestudies-westpac/assets/westpac-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 104px; height: 30px; background: url(./assets/heidi-logo.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 8px; background: url(./assets/atlassian-icon.png) center / cover no-repeat;"></div><span style="font-family: Geist, sans-serif; font-weight: 600; font-size: 20px; color: rgb(17,17,17);">Atlassian</span></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 140px; height: 26px; background: url(./assets/macquarie-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 130px; height: 30px; background: url(./assets/commbank-logo-trim.png) center / contain no-repeat;"></div></div><div style="flex: none; height: 64px; padding: 0 44px; display: flex; align-items: center; filter: grayscale(1); opacity: .7;"><div style="width: 110px; height: 34px; background: url(./casestudies-westpac/assets/westpac-logo.png) center / contain no-repeat;"></div></div></div>
+  <section data-screen-label="Previously at" style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 0 32px 40px;">
+    <div data-rv data-g style="display: grid; grid-template-columns: minmax(0,2fr) repeat(5, minmax(0,1fr)); align-items: center; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(17,17,17,0.1);">
+      <span style="font-family: Figtree, Geist, sans-serif; font-size: 15px; color: rgb(105,102,111);">Previously at</span>
+      <div role="img" aria-label="Heidi Health" style="height: 30px; background: url(./assets/heidi-logo.png) left center / contain no-repeat;"></div>
+      <div role="img" aria-label="Atlassian" style="display: flex; align-items: center; gap: 8px;"><div style="width: 24px; height: 24px; border-radius: 6px; background: url(./assets/atlassian-icon.png) center / cover no-repeat;"></div><span style="font-family: Figtree, Geist, sans-serif; font-weight: 600; font-size: 17px; color: rgb(17,17,17);">Atlassian</span></div>
+      <div role="img" aria-label="Macquarie" style="height: 24px; background: url(./assets/macquarie-logo-trim.png) left center / contain no-repeat;"></div>
+      <div role="img" aria-label="CommBank" style="height: 28px; background: url(./assets/commbank-logo-trim.png) left center / contain no-repeat;"></div>
+      <div role="img" aria-label="Westpac" style="height: 30px; background: url(./casestudies-westpac/assets/westpac-logo.png) left center / contain no-repeat;"></div>
+    </div>
+  </section>
+  <section data-sec data-screen-label="Timeline" style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 80px 32px 140px; display: grid; grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: 56px; align-items: start;" data-g>
+    <div data-rv style="position: sticky; top: 120px; display: flex; flex-direction: column; gap: 18px;">
+      <h2 data-h2 style="margin: 0; font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: rgb(17,17,17); text-wrap: balance;">Where I&rsquo;ve been</h2>
+    </div>
+    <div data-tlwrap style="position: relative; display: flex; flex-direction: column; gap: 14px;">
+      <div data-tlline aria-hidden="true" style="position: absolute; left: 19px; top: 41px; bottom: 34px; width: 2px; border-radius: 1px; background: rgba(17,17,17,0.08); overflow: hidden;">
+        <div data-tlfill style="width: 100%; height: 0%; background: rgb(17,17,17); border-radius: 1px;"></div>
+      </div>
+        <div data-tl data-open data-rv style="position: relative; padding-left: 64px; cursor: pointer;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Heidi Health</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior Product Designer: Integrations</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>Feb 2026 - Current</span></span>
+              </div>
+              <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div data-tldetail>
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); max-width: 820px;">
+                <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.6; color: rgb(17,17,17); text-wrap: pretty;">Designed and shipped the connective layer between Heidi&rsquo;s clinical AI products and the practice systems Australian general practice actually runs on: how integrations are discovered, authenticated and managed across an organisation and how Heidi also works on partner EMR systems.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Key Projects</span><p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(96,95,90); text-wrap: pretty;">Referral lending creation and sending, Heidi AI generated pathology and scan orders, Integrations Marketplace, Integrations set up wizard, Heidi Widget in Partner EMR/EHRs.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tl data-rv style="position: relative; padding-left: 64px; cursor: pointer;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Atlassian</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior Product Designer (Contractor)</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>Dec 2024 - Jan 2026</span></span>
+              </div>
+              <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div data-tldetail>
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); max-width: 820px;">
+                <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.6; color: rgb(17,17,17); text-wrap: pretty;">Increased paid-enterprise teams engagement across Atlassian&rsquo;s System of Work apps.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Key Project</span><p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(96,95,90); text-wrap: pretty;">Teams directory, Team and user profile, 3rd party integrations in Marketplace, Team Structures and Hierarchies, Managing teams in Atlassian Adminhub.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tl data-rv style="position: relative; padding-left: 64px; cursor: pointer;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Macquarie Bank</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior Product Designer (Contractor)</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>July 2022 - Dec 2024</span></span>
+              </div>
+              <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div data-tldetail>
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); max-width: 820px;">
+                <p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 17px; line-height: 1.6; color: rgb(17,17,17); text-wrap: pretty;">Increased submit-to-settle home loan applications through the Broker Portal channel (94% total Macquarie home loan applications).</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Key Project</span><p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(96,95,90); text-wrap: pretty;">Macquarie Broker Portal: Portal Uplift, Supporting documents, Access and permissions, Multi-factor Origination, Car Loans Product Migration &amp; Switcher.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tl data-rv style="position: relative; padding-left: 64px; cursor: pointer;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Atlassian</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Product Designer</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>Nov 2021 - June 2022</span></span>
+              </div>
+              <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div data-tldetail>
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); max-width: 820px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Key Projects</span><p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(96,95,90); text-wrap: pretty;">Jira Devops: Toolchain experience, ShipIt 53 Innovation Concept: Spotlight (Winner).</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tl data-rv style="position: relative; padding-left: 64px; cursor: pointer;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Commonwealth Bank</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior UX/UI Designer</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>March 2018 - November 2022</span></span>
+              </div>
+              <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div data-tldetail>
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); max-width: 820px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Key Projects</span><p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(96,95,90); text-wrap: pretty;">Business Customer Onboarding, Merchant Payments, CommBank app Cashflow.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tl data-rv style="position: relative; padding-left: 64px; cursor: default;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Massive Interactive</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>Senior Product Designer (Contractor)</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>September 2017 - March 2018</span></span>
+              </div>
+              
+            </div>
+            
+          </div>
+        </div>
+        <div data-tl data-rv style="position: relative; padding-left: 64px; cursor: pointer;">
+          <span data-tldot style="position: absolute; left: 13px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: rgb(247,246,243); box-shadow: inset 0 0 0 2px rgba(17,17,17,0.25);"></span>
+          <div data-tlcard style="border-radius: 24px; background: rgb(255,255,255); padding: 26px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05);">
+            <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <span data-tlco style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: rgb(17,17,17);">Westpac Banking Group</span>
+                <span style="display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-family: Figtree, Geist, sans-serif; font-size: 15px; line-height: 1.4; color: rgb(96,95,90);"><span>UX/UI Designer</span><span style="color: rgba(17,17,17,0.3);">&middot;</span><span>January 2016 - October 2017</span></span>
+              </div>
+              <span data-tlchev style="width: 38px; height: 38px; border-radius: 50%; background: rgb(242,241,237); color: rgb(17,17,17); display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" style="display: block;"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div data-tldetail>
+              <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); max-width: 820px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: -0.01em; color: rgb(96,95,90);">Key Projects</span><p style="margin: 0; font-family: Figtree, Geist, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(96,95,90); text-wrap: pretty;">Westpac GEL (Global Experience Language).</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
     </div>
   </section>
     <footer style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); font-family: Geist, sans-serif; font-size: 14px; color: rgb(96,95,90);">
@@ -231,7 +380,7 @@
       <div style="display: flex; gap: 22px;">
         <a href="https://www.linkedin.com/in/timtianlehe/" target="_blank" style="color: rgb(96,95,90);" style-hover="color: rgb(17,17,17);">LinkedIn</a>
         <a href="./assets/TimHe_CV_26.pdf" download target="_blank" style="color: rgb(96,95,90);" style-hover="color: rgb(17,17,17);">CV</a>
-        <a href="./About.dc.html" style="color: rgb(96,95,90);" style-hover="color: rgb(17,17,17);">About</a>
+        <a href="#about" style="color: rgb(96,95,90);" style-hover="color: rgb(17,17,17);">About</a>
       </div>
     </footer>
 </div>
@@ -263,6 +412,21 @@ class Component extends DCLogic {
     };
     this.tick = function () {
       var vh = window.innerHeight;
+      var tw = document.querySelector('[data-tlwrap]'), tf = document.querySelector('[data-tlfill]');
+      if (tw && tf) {
+        var tr = tw.getBoundingClientRect();
+        var dots = q('[data-tldot]', tw), ln = tw.querySelector('[data-tlline]');
+        if (ln && dots.length) {
+          var d0 = dots[0].getBoundingClientRect(), d1 = dots[dots.length - 1].getBoundingClientRect();
+          ln.style.top = (d0.top + d0.height / 2 - tr.top) + 'px';
+          ln.style.bottom = 'auto';
+          ln.style.height = Math.max(0, d1.top + d1.height / 2 - d0.top - d0.height / 2) + 'px';
+        }
+        var lr = ln ? ln.getBoundingClientRect() : tr;
+        var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        tf.style.height = (atEnd ? 100 : clamp((vh * 0.6 - lr.top) / Math.max(1, lr.height)) * 100).toFixed(2) + '%';
+        q('[data-tl]').forEach(function (it) { if (atEnd || it.getBoundingClientRect().top + 30 < vh * 0.6) it.setAttribute('data-passed', ''); else it.removeAttribute('data-passed'); });
+      }
       if (window.scrollY > 12) h.setAttribute('data-scrolled', ''); else h.removeAttribute('data-scrolled');
       q('[data-rv]:not([data-in])').forEach(function (el) {
         var r = el.getBoundingClientRect();
@@ -308,6 +472,14 @@ class Component extends DCLogic {
       e.preventDefault(); self.setTab(g, +t.getAttribute('data-tab'));
     };
     document.addEventListener('click', this.onClick);
+    this.onTl = function (e) {
+      var it = e.target.closest && e.target.closest('[data-tl]');
+      if (!it || !it.querySelector('[data-tldetail]')) return;
+      var was = it.hasAttribute('data-open');
+      q('[data-tl]').forEach(function (o) { o.removeAttribute('data-open'); });
+      if (!was) it.setAttribute('data-open', '');
+    };
+    document.addEventListener('click', this.onTl);
 
     var spots = [
       { l: 0, t: 0, w: 100, h: 100, label: '' },
@@ -367,6 +539,7 @@ class Component extends DCLogic {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
     document.removeEventListener('click', this.onClick);
+    document.removeEventListener('click', this.onTl);
     [this.boot, this.tabT, this.spotT, this.searchT, this.leverT, this.loopT].forEach(clearInterval);
   }
 }
