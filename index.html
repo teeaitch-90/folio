@@ -454,6 +454,25 @@
     </div>
     <div data-rv style="margin-top: 28px;"><a href="https://www.linkedin.com/in/timtianlehe/details/recommendations/" target="_blank" rel="noopener" style="font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 17px; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; transition: color .2s ease;" style-hover="color: rgb(97,85,245);">Read all recommendations on LinkedIn</a></div>
   </section>
+  <section data-screen-label="Choco" style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 0 32px 140px; font-family: Figtree, Geist, sans-serif;">
+    <div data-rv data-choco style="position: relative; height: 490px; border-radius: 28px; background: rgb(243,230,217); overflow: hidden; cursor: none; touch-action: pan-y; user-select: none; -webkit-user-select: none;">
+      <span data-choco-hint aria-hidden="true" style="position: absolute; left: 50%; top: 28px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); font-family: Figtree, Geist, sans-serif; font-weight: 500; font-size: 14px; color: rgb(81,79,86); white-space: nowrap; transition: opacity .3s ease;">Move your cursor in here</span>
+      <div style="position: absolute; left: 50%; bottom: 8px; width: min(360px, 82%); aspect-ratio: 910 / 990; transform: translateX(-50%);">
+        <svg data-choco-svg viewBox="240 110 910 990" role="img" aria-label="Choco the cat, a fluffy seal-point Ragdoll, watching the feather" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;"><defs><filter id="ck-wag" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-900" y="-300" width="3200" height="1500" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(128,128,128)" result="ckgrey"/><feImage href="./assets/choco-wagmap.png" x="240" y="110" width="910" height="990" preserveAspectRatio="none" result="ckm0"/><feComposite in="ckm0" in2="ckgrey" operator="over" result="ckmap"/><feDisplacementMap data-ck-tail in="SourceGraphic" in2="ckmap" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="ck-eye0"><ellipse cx="543" cy="348.5" rx="26" ry="26.5"/></clipPath><clipPath id="ck-eye1"><ellipse cx="658" cy="347" rx="24.5" ry="26"/></clipPath></defs>
+          <g filter="url(#ck-wag)"><rect x="-900" y="-300" width="3200" height="1500" fill="rgb(243,230,217)"/><image href="./assets/choco-base.webp" x="240" y="110" width="910" height="990"/>
+          <g data-ck-head><image href="./assets/choco-head.webp" x="290" y="110" width="570" height="450"/><g clip-path="url(#ck-eye0)"><g data-pupil><circle cx="543" cy="348.5" r="17" fill="rgb(46,34,26)"/><circle cx="538" cy="342.5" r="5" fill="rgb(250,243,232)"/></g></g><path d="M516.4,341.3 A27.5,28.0 0 0 1 569.6,341.3" fill="none" stroke="rgb(42,31,24)" stroke-width="5" stroke-linecap="round"/><g clip-path="url(#ck-eye1)"><g data-pupil><circle cx="658" cy="347" r="17" fill="rgb(46,34,26)"/><circle cx="653" cy="341" r="5" fill="rgb(250,243,232)"/></g></g><path d="M632.9,339.9 A26.0,27.5 0 0 1 683.1,339.9" fill="none" stroke="rgb(42,31,24)" stroke-width="5" stroke-linecap="round"/></g></g>
+        </svg>
+      </div>
+      <div data-feather aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .2s ease; z-index: 3;">
+          <svg data-feather-svg width="96" height="40" viewBox="0 0 96 40" style="position: absolute; left: -6px; top: -20px; overflow: visible; transform-origin: 6px 20px;">
+            <defs><linearGradient id="ck-plume" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgb(255,128,186)"/><stop offset=".55" stop-color="rgb(123,90,245)"/><stop offset="1" stop-color="rgb(24,104,219)"/></linearGradient></defs>
+            <path d="M6,20 C26,4 62,2 90,12 C68,16 66,22 88,30 C60,38 26,34 6,20 Z" fill="url(#ck-plume)" stroke="rgb(36,28,24)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M6,20 Q48,18 92,20" fill="none" stroke="rgb(36,28,24)" stroke-width="2" stroke-linecap="round"/>
+            <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-linecap="round"><path d="M30,19 l8,-8"/><path d="M44,19 l9,-10"/><path d="M58,19 l9,-9"/><path d="M34,21 l8,8"/><path d="M50,21 l9,9"/><path d="M64,21 l8,7"/></g>
+          </svg>
+        </div>
+    </div>
+  </section>
     <footer style="width: 1200px; max-width: 100%; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; box-shadow: inset 0 1px 0 rgba(17,17,17,0.08); font-family: Geist, sans-serif; font-size: 14px; color: rgb(96,95,90);">
       <span>Tim He, Product Designer</span>
       <div style="display: flex; gap: 22px;">
@@ -551,6 +570,59 @@ class Component extends DCLogic {
       e.preventDefault(); self.setTab(g, +t.getAttribute('data-tab'));
     };
     document.addEventListener('click', this.onClick);
+    var ck = document.querySelector('[data-choco]');
+    if (ck) {
+      var cSvg = ck.querySelector('[data-choco-svg]'), fth = ck.querySelector('[data-feather]'), fSvg = ck.querySelector('[data-feather-svg]'), hint = ck.querySelector('[data-choco-hint]');
+      var pupils = q('[data-pupil]', ck), eyes = [[543, 348.5], [658, 347]];
+      var ckHead = ck.querySelector('[data-ck-head]'), ckTail = ck.querySelector('[data-ck-tail]'), hd = [0, 0, 0], eo = [[0, 0], [0, 0]], tgt = null, last = null, dil = 0, sway = 0, raf = 0;
+      var toSvg = function (x, y) { var m = cSvg.getScreenCTM(); if (!m) return null; var p = cSvg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m.inverse()); };
+      var ck_step = function () {
+        raf = 0; var moving = false;
+        eyes.forEach(function (e, i) {
+          var dx = 1, dy = -3;
+          if (tgt) { var vx = tgt.x - e[0], vy = tgt.y - e[1], d = Math.hypot(vx, vy) || 1, m = Math.min(8.5, d * 0.06); dx = vx / d * m; dy = vy / d * m; }
+          eo[i][0] += (dx - eo[i][0]) * 0.28; eo[i][1] += (dy - eo[i][1]) * 0.28;
+          if (Math.abs(dx - eo[i][0]) > 0.05 || Math.abs(dy - eo[i][1]) > 0.05) moving = true;
+        });
+        if (ckHead) {
+          var hx = 0, hy = 0;
+          if (tgt) { hx = Math.max(-1, Math.min(1, (tgt.x - 600) / 320)); hy = Math.max(-1, Math.min(1, (tgt.y - 360) / 320)); }
+          hd[0] += (hx * 1.6 - hd[0]) * 0.12; hd[1] += (hx * 3 - hd[1]) * 0.12; hd[2] += (hy * 2.5 - hd[2]) * 0.12;
+          if (Math.abs(hx * 1.6 - hd[0]) > 0.02) moving = true;
+          ckHead.setAttribute('transform', 'translate(' + hd[1].toFixed(2) + ' ' + hd[2].toFixed(2) + ') rotate(' + hd[0].toFixed(2) + ' 575 540)');
+        }
+        dil *= 0.9; if (dil > 0.01) moving = true;
+        sway *= 0.85; if (Math.abs(sway) > 0.2) moving = true;
+        pupils.forEach(function (p, i) {
+          var e = eyes[i], s = 1 + Math.min(dil, 1) * 0.2;
+          p.setAttribute('transform', 'translate(' + (e[0] + eo[i][0]).toFixed(2) + ' ' + (e[1] + eo[i][1]).toFixed(2) + ') scale(' + s.toFixed(3) + ') translate(' + (-e[0]) + ' ' + (-e[1]) + ')');
+        });
+        fSvg.style.transform = 'rotate(' + (-28 + sway).toFixed(1) + 'deg)';
+        if (moving) raf = requestAnimationFrame(ck_step);
+      };
+      var kick = function () { if (!raf) raf = requestAnimationFrame(ck_step); };
+      var move = function (e) {
+        var r = ck.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        fth.style.transform = 'translate(' + x + 'px,' + y + 'px)'; fth.style.opacity = '1'; hint.style.opacity = '0';
+        if (last) { var v = Math.hypot(x - last[0], y - last[1]); dil = Math.min(1, dil + v * 0.02); sway = Math.max(-35, Math.min(35, sway + (x - last[0]) * 0.8)); }
+        last = [x, y]; tgt = toSvg(e.clientX, e.clientY); kick();
+      };
+      if (ckTail && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        var ckLastA = 1, ckTOn = false, ckTRaf = 0, ckT0 = performance.now();
+        var ckWag = function (now) {
+          var t = ((now - ckT0) / 1000) % 4.6, a = 0;
+          if (t < 1.8) { var env = Math.sin(Math.PI * t / 1.8); a = Math.sin(t * Math.PI * 2 / 0.9) * 26 * env; }
+          if (a !== 0 || ckLastA !== 0) ckTail.setAttribute('scale', (a * 2).toFixed(2)); ckLastA = a;
+          ckTRaf = ckTOn ? requestAnimationFrame(ckWag) : 0;
+        };
+        var ckTio2 = new IntersectionObserver(function (es) { es.forEach(function (e) { ckTOn = e.isIntersecting; if (ckTOn && !ckTRaf) ckTRaf = requestAnimationFrame(ckWag); }); });
+        ckTio2.observe(ck); self.ckTio = ckTio2;
+      }
+      ck.addEventListener('pointermove', move);
+      ck.addEventListener('pointerdown', move);
+      ck.addEventListener('pointerleave', function () { tgt = null; last = null; fth.style.opacity = '0'; hint.style.opacity = '1'; kick(); });
+      kick();
+    }
     if (location.hash && location.hash.length > 1) {
       var jump = function () { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: 'start' }); };
       setTimeout(jump, 150); setTimeout(jump, 700);
@@ -684,7 +756,7 @@ class Component extends DCLogic {
     document.removeEventListener('click', this.onClick);
     document.removeEventListener('click', this.onTl);
     [this.boot, this.tabT, this.spotT, this.searchT, this.leverT, this.loopT].forEach(clearInterval);
-    clearTimeout(this.curT); clearTimeout(this.gateT); clearTimeout(this.bldT); clearTimeout(this.bldT2);
+    clearTimeout(this.curT); if (this.ckTio) this.ckTio.disconnect(); clearTimeout(this.gateT); clearTimeout(this.bldT); clearTimeout(this.bldT2);
   }
 }
 </script>
